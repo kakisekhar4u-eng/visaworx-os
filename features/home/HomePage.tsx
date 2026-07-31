@@ -4,11 +4,12 @@ import {
   MessageCircle,
   Search,
 } from "lucide-react";
+import Link from "next/link";
 import { ButtonLink } from "../../common/components/ButtonLink";
 import { Container } from "../../common/components/Container";
-import { countries, faqs, services, trustPoints } from "../../common/content/home";
+import { slugify } from "../../common/content/consultation";
+import { countries, faqs, resources, services, trustPoints } from "../../common/content/home";
 import { routes } from "../../common/config/routes";
-import { site } from "../../common/config/site";
 
 export function HomePage() {
   return (
@@ -27,7 +28,7 @@ export function HomePage() {
                 Understand the right pathway, assess your readiness, identify avoidable risks and speak with experienced visa professionals.
               </p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <ButtonLink href={site.consultationUrl}>
+                <ButtonLink href={routes.consultation}>
                   Speak to an Expert <ArrowRight className="ml-2 h-4 w-4" />
                 </ButtonLink>
                 <ButtonLink href={routes.readiness} variant="secondary">
@@ -83,11 +84,16 @@ export function HomePage() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {services.map(({ title, description, icon: Icon }) => (
-              <article key={title} className="rounded-[1.75rem] border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl">
+              <Link
+                key={title}
+                href={`${routes.consultation}?service=${slugify(title)}`}
+                aria-label={`Start a consultation: ${title}`}
+                className="block rounded-[1.75rem] border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl"
+              >
                 <Icon className="h-8 w-8 text-[#0b3478]" />
                 <h3 className="mt-5 text-xl font-extrabold text-[#071f4a]">{title}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{description}</p>
-              </article>
+              </Link>
             ))}
           </div>
         </Container>
@@ -102,9 +108,15 @@ export function HomePage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {countries.map((country) => (
-              <article key={country} className="rounded-2xl border border-slate-200 bg-white p-5 font-bold text-[#071f4a]">
+              <Link
+                key={country}
+                href={`${routes.consultation}?country=${slugify(country)}`}
+                aria-label={`Start a consultation about ${country}`}
+                className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 font-bold text-[#071f4a] transition hover:border-[#0b3478]/40 hover:shadow-md"
+              >
                 {country}
-              </article>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#c92027]" />
+              </Link>
             ))}
           </div>
         </Container>
@@ -122,7 +134,9 @@ export function HomePage() {
                 The readiness experience provides a structured preparation summary—not an approval prediction.
               </p>
             </div>
-            <ButtonLink href={site.consultationUrl}>Request a Readiness Review</ButtonLink>
+            <ButtonLink href={`${routes.consultation}?context=readiness`}>
+              Request a Readiness Review
+            </ButtonLink>
           </div>
         </Container>
       </section>
@@ -135,15 +149,16 @@ export function HomePage() {
             description="Country guidance, document explanations, interview preparation and refusal insights will live in one trusted knowledge experience."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              ["Country visa guides", "Understand common categories, process stages and practical requirements."],
-              ["Document guidance", "Learn what supporting documents demonstrate and where common gaps appear."],
-              ["Refusal insights", "Understand refusal reasons before deciding whether and how to reapply."],
-            ].map(([title, description]) => (
-              <article key={title} className="rounded-3xl bg-[#f4f7fb] p-7">
+            {resources.map(({ title, description }) => (
+              <Link
+                key={title}
+                href={`${routes.consultation}?guide=${slugify(title)}`}
+                aria-label={`Ask an expert about ${title}`}
+                className="block rounded-3xl bg-[#f4f7fb] p-7 transition hover:shadow-md"
+              >
                 <h3 className="text-xl font-extrabold text-[#071f4a]">{title}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{description}</p>
-              </article>
+              </Link>
             ))}
           </div>
         </Container>
@@ -176,7 +191,7 @@ export function HomePage() {
               Speak with a Visaworx expert about your destination, purpose, readiness and next step.
             </p>
             <div className="mt-8">
-              <ButtonLink href={site.consultationUrl}>Speak to an Expert</ButtonLink>
+              <ButtonLink href={routes.consultation}>Speak to an Expert</ButtonLink>
             </div>
             <p className="mx-auto mt-6 max-w-2xl text-sm leading-6 text-slate-500">
               Reaching out starts a consultation request with our team. It is not a visa

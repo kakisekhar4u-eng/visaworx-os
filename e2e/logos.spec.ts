@@ -6,6 +6,10 @@ const KLAR_RATIO = 1320 / 624;
 async function expectHealthyLogo(img: Locator, expectedRatio: number) {
   await img.scrollIntoViewIfNeeded();
   await expect(img).toBeVisible();
+  // Lazy-loaded images may still be fetching when first evaluated.
+  await expect
+    .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(0);
 
   const info = await img.evaluate((el: HTMLImageElement) => ({
     naturalWidth: el.naturalWidth,

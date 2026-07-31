@@ -7,7 +7,6 @@ import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { ButtonLink } from "./ButtonLink";
 import { routes } from "../config/routes";
-import { site } from "../config/site";
 
 const navigation = [
   ["Services", routes.services],
@@ -45,7 +44,7 @@ export function Header() {
             </nav>
 
             <div className="hidden lg:block">
-              <ButtonLink href={site.consultationUrl}>Speak to an Expert</ButtonLink>
+              <ButtonLink href={routes.consultation}>Speak to an Expert</ButtonLink>
             </div>
 
             <button
@@ -72,7 +71,7 @@ export function Header() {
                     {label}
                   </Link>
                 ))}
-                <ButtonLink href={site.consultationUrl}>Speak to an Expert</ButtonLink>
+                <ButtonLink href={routes.consultation}>Speak to an Expert</ButtonLink>
               </div>
             </nav>
           )}
