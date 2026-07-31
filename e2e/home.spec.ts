@@ -9,10 +9,10 @@ test.describe("Homepage", () => {
     ).toBeVisible();
   });
 
-  test("consultation CTA points at the configured destination", async ({ page }) => {
+  test("consultation CTA opens the consultation flow", async ({ page }) => {
     await page.goto("/visaworx");
     const cta = page.getByRole("link", { name: "Speak to an Expert" }).first();
-    await expect(cta).toHaveAttribute("href", /^mailto:support@klartravels\.com/);
+    await expect(cta).toHaveAttribute("href", "/visaworx/consultation");
   });
 
   test("states no approval guarantees and consultation-not-application", async ({ page }) => {

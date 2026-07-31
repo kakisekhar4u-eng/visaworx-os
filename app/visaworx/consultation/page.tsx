@@ -1,23 +1,36 @@
-import { redirect } from "next/navigation";
-import { routes } from "../../../common/config/routes";
+import type { Metadata } from "next";
+import { ConsultationPage } from "../../../features/consultation/ConsultationPage";
+import {
+  contexts,
+  destinations,
+  findOption,
+  guides,
+  services,
+} from "../../../common/content/consultation";
 
-// Contextual entry params the consultation experience recognises. Anything
-// else (including accidental personal data) is dropped from the URL.
-const allowedParams = ["country", "service", "context", "guide"] as const;
+export const metadata: Metadata = {
+  title: "Book a Consultation | Visaworx",
+  description:
+    "Request a consultation with a Visaworx expert. A consultation request, not a visa application.",
+};
 
-export default async function ConsultationPage({
+// Contextual entry: recognised slugs preselect steps; anything invalid is
+// silently ignored so hostile or stale links can never break the flow.
+export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const query = new URLSearchParams();
-  for (const key of allowedParams) {
-    const value = params[key];
-    if (typeof value === "string" && value.length > 0 && value.length <= 100) {
-      query.set(key, value);
-    }
-  }
-  const suffix = query.size > 0 ? `?${query.toString()}` : "";
-  redirect(`${routes.home}${suffix}#consultation`);
+  const pick = (value: string | string[] | undefined) =>
+    typeof value === "string" && value.length <= 100 ? value : undefined;
+
+  return (
+    <ConsultationPage
+      initialCountry={findOption(destinations, pick(params.country))?.slug}
+      initialService={findOption(services, pick(params.service))?.slug}
+      context={findOption(contexts, pick(params.context))?.slug}
+      guide={findOption(guides, pick(params.guide))?.slug}
+    />
+  );
 }

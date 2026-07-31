@@ -77,6 +77,21 @@ export const countries = [
   "Singapore",
 ];
 
+export const resources = [
+  {
+    title: "Country visa guides",
+    description: "Understand common categories, process stages and practical requirements.",
+  },
+  {
+    title: "Document guidance",
+    description: "Learn what supporting documents demonstrate and where common gaps appear.",
+  },
+  {
+    title: "Refusal insights",
+    description: "Understand refusal reasons before deciding whether and how to reapply.",
+  },
+];
+
 export const faqs = [
   {
     question: "Does Visaworx guarantee visa approval?",

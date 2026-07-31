@@ -5,5 +5,5 @@ export const routes = {
   readiness: "/visaworx#readiness",
   resources: "/visaworx#resources",
   faq: "/visaworx#faq",
-  consultation: "/visaworx#consultation",
+  consultation: "/visaworx/consultation",
 } as const;

@@ -8,7 +8,7 @@
 - [x] Responsive navigation and footer
 - [x] Structured services, countries, trust points and FAQs
 - [ ] Connect the existing Klar Travels header/footer if source access is provided
-- [ ] Connect consultation submission destination
+- [x] Consultation request flow with configurable submission destination (`VISAWORX_CONSULTATION_DESTINATION`)
 - [ ] Add approved country and visa content
 - [ ] Add Visa Readiness questionnaire
 - [ ] Add Visa Intelligence assistant
