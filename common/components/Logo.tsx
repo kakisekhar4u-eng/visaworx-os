@@ -1,4 +1,6 @@
 import Image from "next/image";
+import klarTravelsLogo from "../assets/logos/klar-travels-logo.png";
+import visaworxLogo from "../assets/logos/visaworx-logo.png";
 
 type LogoProps = {
   kind?: "visaworx" | "klar";
@@ -6,19 +8,14 @@ type LogoProps = {
 };
 
 export function Logo({ kind = "visaworx", className = "" }: LogoProps) {
-  const source =
-    kind === "visaworx"
-      ? "/brand/visaworx-logo.png"
-      : "/brand/klar-travels-logo.png";
+  const image = kind === "visaworx" ? visaworxLogo : klarTravelsLogo;
 
   return (
     <Image
-      src={source}
+      src={image}
       alt={kind === "visaworx" ? "Visaworx" : "Klar Travels"}
-      width={kind === "visaworx" ? 420 : 220}
-      height={120}
       className={className}
-      priority
+      priority={kind === "visaworx"}
     />
   );
 }

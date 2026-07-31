@@ -37,7 +37,7 @@ export function Header() {
                 <Link
                   key={label}
                   href={href}
-                  className="text-sm font-semibold text-slate-700 transition hover:text-[#0b3478]"
+                  className="inline-flex min-h-12 items-center text-sm font-semibold text-slate-700 transition hover:text-[#0b3478]"
                 >
                   {label}
                 </Link>
@@ -61,13 +61,13 @@ export function Header() {
 
           {open && (
             <nav className="border-t border-slate-100 py-5 lg:hidden" aria-label="Mobile navigation">
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1">
                 {navigation.map(([label, href]) => (
                   <Link
                     key={label}
                     href={href}
                     onClick={() => setOpen(false)}
-                    className="font-semibold text-slate-700"
+                    className="inline-flex min-h-12 items-center font-semibold text-slate-700"
                   >
                     {label}
                   </Link>

@@ -14,7 +14,7 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const styles =
     variant === "primary"
-      ? "bg-[#e6282f] text-white hover:bg-[#c92027]"
+      ? "bg-[#c92027] text-white hover:bg-[#a81a20]"
       : "border border-[#0b3478]/20 bg-white text-[#0b3478] hover:bg-[#f4f7fb]";
 
   return (

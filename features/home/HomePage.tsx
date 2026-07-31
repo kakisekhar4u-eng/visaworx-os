@@ -17,7 +17,7 @@ export function HomePage() {
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div>
-              <p className="text-sm font-extrabold uppercase tracking-[0.24em] text-[#e6282f]">
+              <p className="text-sm font-extrabold uppercase tracking-[0.24em] text-[#c92027]">
                 Visa intelligence. Human expertise.
               </p>
               <h1 className="mt-6 max-w-3xl text-5xl font-black leading-[1.05] tracking-tight text-[#071f4a] sm:text-6xl">
@@ -178,6 +178,11 @@ export function HomePage() {
             <div className="mt-8">
               <ButtonLink href={site.consultationUrl}>Speak to an Expert</ButtonLink>
             </div>
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-6 text-slate-500">
+              Reaching out starts a consultation request with our team. It is not a visa
+              application, and it does not guarantee any visa outcome — decisions rest solely
+              with the relevant authority.
+            </p>
           </div>
         </Container>
       </section>
@@ -196,7 +201,7 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#e6282f]">{eyebrow}</p>
+      <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#c92027]">{eyebrow}</p>
       <h2 className="mt-4 text-3xl font-black tracking-tight text-[#071f4a] sm:text-4xl">{title}</h2>
       {description && <p className="mt-5 text-lg leading-8 text-slate-600">{description}</p>}
     </div>
